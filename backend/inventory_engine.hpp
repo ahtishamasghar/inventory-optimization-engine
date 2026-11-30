@@ -17,8 +17,7 @@ private:
     MinHeap minHeap;
 
 public:
-    InventoryEngine() {
-    }
+    InventoryEngine() = default;
 
     vector<Product> getAllProducts() {
         return hashTable.getAllProducts();
@@ -50,9 +49,7 @@ public:
     }
 
     bool addProduct(const Product& product) {
-        if (product.id < 0 || product.name.empty() ||
-            !isfinite(product.price) || product.price < 0 || product.quantity < 0 ||
-            product.minStock < 0) {
+        if (!isValidProduct(product)) {
             return false;
         }
 
@@ -72,9 +69,7 @@ public:
 
 
     bool updateProduct(const Product& product) {
-        if (product.id < 0 || product.name.empty() ||
-            !isfinite(product.price) || product.price < 0 ||
-            product.quantity < 0 || product.minStock < 0) {
+        if (!isValidProduct(product)) {
             return false;
         }
 
